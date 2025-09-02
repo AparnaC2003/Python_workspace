@@ -9,21 +9,22 @@ def Bin_dec(n):
             length-=1
     return dec
 
-# decimal to hexadecimal,binary,oct
+# decimal to binary,oct,hex
 def convertion(num,base):
     quot=num
-    rem=[]
+    rem=""
+    remainder="0123456789ABCDEF"
     while(quot>0):
-        rem.append(quot%base)
+        rem=remainder[quot%base]+rem
         quot=quot//base
-    return rem[::-1]
+    return rem
 
 number=int(input("enter the number = "))
 Base=int(input("enter the base of number = "))
 newBase = int(input("enter the newbase =  "))
 flag=1
 
-# bin to dec
+# main
 while(flag==1):
     if(Base==2 and newBase==10):
         result=Bin_dec(number)
